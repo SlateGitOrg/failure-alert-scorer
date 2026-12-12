@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "failure-alert-scorer"
+version = "0.1.0"
+description = "Score compressor failure alerts on failures caught with 48+ hours of warning and false dispatches per asset-month, not row-level AUC."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "failure-alert-scorer contributors" }]
+keywords = ["predictive-maintenance", "time-series", "gradient-boosting", "evaluation-metrics"]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scikit-learn>=1.4",
+  "threadpoolctl>=3.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+failure-alert-scorer = "failure_alert_scorer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/failure_alert_scorer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
